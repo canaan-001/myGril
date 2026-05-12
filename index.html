@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>520 · 致吕鑫</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(160deg, #f8e8ef, #e8dce2);
+        }
+
+        #starCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+            z-index: 0;
+            animation: breathe 10s ease-in-out infinite alternate;
+        }
+        .bg-glow:nth-child(1) {
+            width: 360px;
+            height: 360px;
+            background: #e8c8d8;
+            top: -120px;
+            left: -100px;
+        }
+        .bg-glow:nth-child(2) {
+            width: 320px;
+            height: 320px;
+            background: #d8c0d0;
+            bottom: -100px;
+            right: -80px;
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.25; }
+            100% { transform: scale(1.15); opacity: 0.4; }
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .guide-box {
+            text-align: center;
+            z-index: 3;
+        }
+        .guide-text {
+            font-size: 16px;
+            letter-spacing: 4px;
+            color: #805b70;
+            margin-bottom: 40px;
+        }
+        .start-btn {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: rgba(230, 200, 215, 0.35);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.6);
+            font-size: 42px;
+            color: #b07b98;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            animation: heartBeat 3s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(176,123,152,0.2);
+        }
+        @keyframes heartBeat {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .card {
+            width: 100%;
+            max-width: 380px;
+            padding: 50px 32px;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(25px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 15px 40px rgba(120,85,105,0.15);
+            text-align: center;
+            display: none;
+        }
+        .card.show {
+            display: block;
+            animation: cardFade 1.3s forwards;
+        }
+        @keyframes cardFade {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-title {
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: #997a8c;
+        }
+        .line {
+            width: 50px;
+            height: 1px;
+            margin: 20px auto;
+            background: #cbaabb;
+        }
+        .name-title {
+            font-size: 28px;
+            color: #805b70;
+            margin: 12px 0;
+            letter-spacing: 2px;
+        }
+        .heart-icon {
+            font-size: 22px;
+            color: #b07b98;
+        }
+        .text-content {
+            font-size: 15px;
+            line-height: 2.3;
+            color: #755868;
+            margin: 30px 0;
+            min-height: 170px;
+            opacity: 0;
+            transition: all 0.7s ease;
+        }
+        .text-content.show {
+            opacity: 1;
+        }
+
+        .change-btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: rgba(176, 123, 152, 0.12);
+            border: 1px solid rgba(176, 123, 152, 0.25);
+            border-radius: 35px;
+            color: #805b70;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .end-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 50px 32px;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(25px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 15px 40px rgba(120,85,105,0.15);
+            text-align: center;
+            display: none;
+        }
+        .end-card.show {
+            display: block;
+            animation: cardFade 1.3s forwards;
+        }
+        .end-card p {
+            font-size: 16px;
+            line-height: 2.5;
+            color: #805b70;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="starCanvas"></canvas>
+    <div class="bg-glow"></div>
+    <div class="bg-glow"></div>
+
+    <div class="wrap">
+        <div class="guide-box" id="guideBox">
+            <div class="guide-text">轻触爱心 · 开启专属告白</div>
+            <div class="start-btn" id="startBtn">♥</div>
+        </div>
+
+        <div class="card" id="cardBox">
+            <div class="top-title">520 · May 20th</div>
+            <div class="line"></div>
+            <div class="name-title">吕鑫</div>
+            <div class="heart-icon">♥</div>
+            <div class="text-content" id="msgContent"></div>
+            <div class="change-btn" id="changeBtn">换一换</div>
+        </div>
+
+        <div class="end-card" id="endCard">
+            <p>情话已尽数阅完<br>
+            温柔与偏爱永不散场<br><br>
+            岁岁年年<br>
+            满心是你 ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const textList = [
+            `人间风月众多，唯独偏爱这份遇见。平凡日子里，有你就足够温柔。`,
+            `不玩套路，不说花哨情话。只想安安稳稳，一直陪在身边。`,
+            `生活普普通通，遇见你才算浪漫。往后岁岁年年，温柔都留给你。`,
+            `没什么远大理想，只想三餐四季，身边一直是同一个人。`,
+            `世界再热闹，我只偏爱安静和你。人间不值得，但你值得所有偏爱。`,
+            `有点小贪心，想霸占你的朝朝暮暮。有点小认真，想陪你走过岁岁年年。`,
+            `不用惊艳时光，只求温柔岁月。有你在，便是最好的光景。`,
+            `人间烟火万千，我只钟情于一人。简单安稳，足矣。`,
+            `风遇山止，船到岸停。而我遇见你，便不再想奔赴别处。`,
+            `日子平淡细碎，幸好有你点缀。往后余生，慢慢相守。`,
+            `心动不是一时兴起，而是明知故犯的一辈子偏爱。`,
+            `山河辽阔人间烟火，都不如你在身边的朝夕。`
+        ];
+
+        let used = [];
+        const total = textList.length;
+
+        const guideBox = document.getElementById('guideBox');
+        const cardBox = document.getElementById('cardBox');
+        const endCard = document.getElementById('endCard');
+        const msgContent = document.getElementById('msgContent');
+        const changeBtn = document.getElementById('changeBtn');
+
+        function getText() {
+            if (used.length >= total) {
+                cardBox.style.display = 'none';
+                endCard.classList.add('show');
+                return '';
+            }
+            let idx;
+            do { idx = Math.floor(Math.random() * total) }
+            while (used.includes(idx));
+            used.push(idx);
+            return textList[idx];
+        }
+
+        function next() {
+            msgContent.classList.remove('show');
+            setTimeout(() => {
+                msgContent.innerHTML = getText();
+                msgContent.classList.add('show');
+            }, 300);
+        }
+
+        // 星空
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, stars = [];
+        function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+        resize();
+        window.onresize = resize;
+
+        for (let i = 0; i < 80; i++) {
+            stars.push({
+                x: Math.random() * w, y: Math.random() * h,
+                r: Math.random() * 1 + 0.2,
+                sx: Math.random() * 0.08 - 0.04,
+                sy: Math.random() * 0.08 - 0.04,
+                o: Math.random() * 0.5 + 0.2
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(220,190,210,${s.o})`;
+                ctx.fill();
+                s.x += s.sx; s.y += s.sy;
+                if (s.x < 0) s.x = w;
+                if (s.x > w) s.x = 0;
+                if (s.y < 0) s.y = h;
+                if (s.y > h) s.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        // 初始化
+        msgContent.innerHTML = getText();
+
+        startBtn.onclick = () => {
+            guideBox.style.display = 'none';
+            cardBox.classList.add('show');
+            setTimeout(() => msgContent.classList.add('show'), 500);
+        };
+
+        changeBtn.onclick = next;
+    </script>
+</body>
+</html>
